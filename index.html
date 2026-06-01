@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Special Girl ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background: linear-gradient(135deg,#ffdde1,#ee9ca7);
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Segoe UI',sans-serif;
+}
+
+.container{
+    text-align:center;
+    color:white;
+    z-index:2;
+}
+
+h1{
+    font-size:3rem;
+    margin-bottom:20px;
+    animation:fadeIn 2s ease;
+}
+
+p{
+    font-size:1.3rem;
+    margin-bottom:20px;
+}
+
+button{
+    padding:15px 30px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#ff4f81;
+    font-size:1rem;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+#message{
+    margin-top:25px;
+    font-size:1.5rem;
+    display:none;
+    animation:fadeIn 2s ease;
+}
+
+/* Hearts */
+.heart{
+    position:absolute;
+    color:red;
+    font-size:20px;
+    animation:float 8s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-100px);
+        opacity:0;
+    }
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+/* Flower */
+.flower{
+    position:absolute;
+    bottom:30px;
+    font-size:50px;
+    animation:bloom 2s ease forwards;
+    transform:scale(0);
+}
+
+@keyframes bloom{
+    to{
+        transform:scale(1);
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🌹 For My Beautiful Girl 🌹</h1>
+
+    <p>
+        Every flower in this garden blooms just for you ❤️
+    </p>
+
+    <button onclick="showMessage()">
+        Open Your Surprise 💌
+    </button>
+
+    <div id="message">
+        Dear <b>Shreya</b>, <br><br>
+        Distance may keep us apart, but it can never stop me from thinking about you. ❤️<br><br>
+        If I could, I'd send you a garden full of flowers today. Until then, here's a digital one blooming just for you. 🌹✨<br><br>
+        I hope this little surprise makes you smile. 😊❤️
+    </div>
+</div>
+
+<script>
+
+function showMessage(){
+    document.getElementById("message").style.display="block";
+}
+
+// Floating Hearts
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="❤️";
+
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(20+Math.random()*30)+"px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },8000);
+}
+
+setInterval(createHeart,300);
+
+// Flowers
+const flowers=["🌹","🌷","🌺","🌸","💐"];
+
+for(let i=0;i<15;i++){
+    let flower=document.createElement("div");
+    flower.classList.add("flower");
+
+    flower.innerHTML=flowers[Math.floor(Math.random()*flowers.length)];
+
+    flower.style.left=Math.random()*100+"vw";
+    flower.style.animationDelay=(i*0.3)+"s";
+
+    document.body.appendChild(flower);
+}
+
+</script>
+
+</body>
+</html>
